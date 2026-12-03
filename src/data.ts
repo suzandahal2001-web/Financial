@@ -97,20 +97,6 @@ export const experiences = [
     ],
   },
   {
-    company: 'Urja Agrotech',
-    role: 'Accounts & Assistant Manager',
-    period: 'Apr 2025 – Sep 2025',
-    location: 'Guwahati, Assam',
-    bullets: [
-      'Managed accounts payable and accounts receivable cycles, reducing average receivables days through systematic follow-up',
-      'Performed monthly bank reconciliation across multiple accounts to ensure ledger accuracy',
-      'Tracked inventory levels and coordinated with procurement to optimize stock turnover',
-      'Managed payroll processing for staff including attendance verification and statutory deductions',
-      'Maintained accounting records using Tally ERP and ensured GST compliance',
-      'Prepared monthly financial statements including P&L, Balance Sheet, and Cash Flow summaries',
-    ],
-  },
-  {
     company: 'Sapient Finserv Pvt. Ltd.',
     role: 'Operations Executive',
     period: 'Jun 2024 – Oct 2024',
