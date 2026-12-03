@@ -6,7 +6,6 @@ import Experience from './components/Experience';
 import Project from './components/Project';
 import Education from './components/Education';
 import Certifications from './components/Certifications';
-import Contact from './components/Contact';
 import Footer from './components/Footer';
 import BackToTop from './components/BackToTop';
 
@@ -21,7 +20,6 @@ function App() {
       <Project />
       <Education />
       <Certifications />
-      <Contact />
       <Footer />
       <BackToTop />
     </div>

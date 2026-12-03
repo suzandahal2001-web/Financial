@@ -13,7 +13,7 @@ const quickLinks = [
 
 export default function Footer() {
   return (
-    <footer className="bg-navy-950 text-white">
+    <footer id="contact" className="bg-navy-950 text-white">
       <div className="max-w-6xl mx-auto px-6 md:px-12 py-16">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-12">
           {/* Name & tagline */}
@@ -70,9 +70,14 @@ export default function Footer() {
               <a href={`tel:${profile.phone}`} className="flex items-center gap-2 text-navy-300 text-sm hover:text-blue-400 transition-colors">
                 <Phone size={14} /> {profile.phone}
               </a>
-              <div className="flex items-center gap-2 text-navy-300 text-sm">
+              <a
+                href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(profile.location)}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-2 text-navy-300 text-sm hover:text-blue-400 transition-colors"
+              >
                 <MapPin size={14} /> {profile.location}
-              </div>
+              </a>
             </div>
           </div>
         </div>
