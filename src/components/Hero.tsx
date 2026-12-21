@@ -34,9 +34,9 @@ export default function Hero() {
 
         <div className="grid grid-cols-2 gap-3 sm:gap-4">
           {heroMetrics.map((metric, index) => (
-            <div key={metric.label} className={`rounded-xl border p-5 ${index === 0 ? 'border-emerald-300/30 bg-emerald-300/10' : 'border-slate-800 bg-[#111827]/80'}`}>
-              <p className="metric-number text-2xl font-semibold text-white sm:text-3xl">{metric.value}</p>
-              <p className="mt-2 text-xs leading-5 text-slate-400">{metric.label}</p>
+            <div key={metric.label} className={`min-w-0 overflow-hidden rounded-xl border p-5 ${index === 0 ? 'border-emerald-300/30 bg-emerald-300/10' : 'border-slate-800 bg-[#111827]/80'}`}>
+              <p className="metric-number min-w-0 break-words text-2xl font-semibold text-white [overflow-wrap:anywhere] sm:text-3xl">{metric.value}</p>
+              <p className="mt-2 min-w-0 break-words text-xs leading-5 text-slate-400 [overflow-wrap:anywhere]">{metric.label}</p>
             </div>
           ))}
           <div className="col-span-2 flex items-center gap-3 border-t border-slate-800 pt-5 text-sm text-slate-400">
