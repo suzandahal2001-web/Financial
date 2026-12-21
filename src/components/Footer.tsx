@@ -1,56 +1,29 @@
-import { Mail, Phone, MapPin, Linkedin, ArrowUp } from 'lucide-react';
-import { profile } from '../data';
+import { Download, Linkedin, Mail, Phone } from 'lucide-react';
+import { profile } from '../data/portfolioData';
 
 export default function Footer() {
   return (
-    <footer id="contact" className="bg-navy-950 text-white">
-      <div className="max-w-6xl mx-auto px-6 md:px-12 py-16 text-center">
-        <h3 className="text-xl font-bold mb-3">Contact</h3>
-        <p className="text-navy-300 text-sm mb-10">
-          Open to opportunities in financial analysis, equity research, and valuation.
-        </p>
-
-        <div className="flex flex-wrap items-center justify-center gap-4">
-          <a
-            href={`mailto:${profile.email}`}
-            className="flex items-center gap-2 px-5 py-3 rounded-lg bg-white/5 border border-white/10 text-sm hover:bg-blue-600 hover:border-blue-600 transition-colors"
-          >
-            <Mail size={16} /> {profile.email}
-          </a>
-          <a
-            href={`tel:${profile.phone}`}
-            className="flex items-center gap-2 px-5 py-3 rounded-lg bg-white/5 border border-white/10 text-sm hover:bg-blue-600 hover:border-blue-600 transition-colors"
-          >
-            <Phone size={16} /> {profile.phone}
-          </a>
-          <a
-            href={profile.linkedinUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex items-center gap-2 px-5 py-3 rounded-lg bg-white/5 border border-white/10 text-sm hover:bg-blue-600 hover:border-blue-600 transition-colors"
-          >
-            <Linkedin size={16} /> {profile.linkedin}
-          </a>
-          <a
-            href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(profile.location)}`}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex items-center gap-2 px-5 py-3 rounded-lg bg-white/5 border border-white/10 text-sm hover:bg-blue-600 hover:border-blue-600 transition-colors"
-          >
-            <MapPin size={16} /> {profile.location}
+    <footer id="contact" className="border-t border-slate-800 bg-[#0E1420]">
+      <div className="mx-auto max-w-7xl px-5 py-16 sm:px-8">
+        <div className="flex flex-col justify-between gap-10 lg:flex-row lg:items-end">
+          <div>
+            <p className="eyebrow">07 / Contact</p>
+            <h2 className="mt-4 max-w-xl text-3xl font-semibold tracking-tight text-white sm:text-4xl">Connect with Siddharth.</h2>
+          </div>
+          <a href={profile.cvPath} download className="inline-flex w-fit items-center gap-2 rounded-lg bg-emerald-300 px-5 py-3.5 text-sm font-semibold text-[#0B0F19] transition-colors hover:bg-emerald-200">
+            <Download size={17} /> Download CV
           </a>
         </div>
 
-        <div className="mt-12 pt-8 border-t border-white/10 flex flex-col md:flex-row items-center justify-between gap-4">
-          <p className="text-navy-400 text-xs">
-            {profile.name} — Financial Analyst Portfolio. All rights reserved.
-          </p>
-          <a
-            href="#hero"
-            className="flex items-center gap-2 text-navy-300 hover:text-blue-400 transition-colors text-xs"
-          >
-            <ArrowUp size={14} /> Back to Top
-          </a>
+        <div className="mt-12 grid gap-3 border-y border-slate-800 py-7 sm:grid-cols-3">
+          <a href={`mailto:${profile.email}`} className="contact-link"><Mail size={17} />{profile.email}</a>
+          <a href={`tel:${profile.phone}`} className="contact-link"><Phone size={17} />{profile.phone}</a>
+          <a href={profile.linkedinUrl} target="_blank" rel="noopener noreferrer" className="contact-link"><Linkedin size={17} />{profile.linkedin}</a>
+        </div>
+
+        <div className="mt-8 flex flex-col gap-3 text-xs text-slate-600 sm:flex-row sm:items-center sm:justify-between">
+          <span>{profile.name}</span>
+          <span>{profile.location}</span>
         </div>
       </div>
     </footer>

@@ -6,8 +6,8 @@ import {
 import {
   ratioAnalysisYears, growthRatios, profitabilityRatios, efficiencyRatios, liquidityRatios,
   forecastYears, salesForecast, netProfitForecast, epsForecast, ebitdaForecast,
-  intrinsicGrowthYears, roicData, reinvestmentRateData, intrinsicGrowthRateData,
-  dcfYears, dcfFCFF, dcfAssumptions, dcfTerminalValue, dcfEquityValue, dcfSensitivity,
+  intrinsicGrowthYears, roicData, intrinsicGrowthRateData,
+  dcfYears, dcfFCFF, dcfAssumptions, dcfTerminalValue, dcfEquityValue,
   comparableCompanies, compsStats, compsImpliedValuation,
   footballFieldData,
   historicalFSYears, historicalIncomeStatement, historicalBalanceSheet, historicalCashFlow,
@@ -36,7 +36,6 @@ const tabs: { id: TabId; label: string; icon: typeof TrendingUp }[] = [
 ];
 
 const fmtPct = (v: number | null) => (v === null ? 'N/A' : `${(v * 100).toFixed(2)}%`);
-const fmtCr = (v: number) => (v === 0 ? '—' : `₹${Number(v).toLocaleString('en-IN')}`);
 const fmtNum = (v: number | null) => (v === null ? 'N/A' : v.toFixed(4));
 
 function DataTable({ headers, rows }: { headers: string[]; rows: (string | number | null)[][] }) {

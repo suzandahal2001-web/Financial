@@ -37,7 +37,7 @@ export function DCFFCFFChart() {
 
 export function DCFSensitivityChart() {
   const data = dcfSensitivity.waccValues.map((wacc: number, i: number) => {
-    const row: Record<string, number> = { wacc: `${(wacc * 100).toFixed(1)}%` };
+    const row: Record<string, number | string> = { wacc: `${(wacc * 100).toFixed(1)}%` };
     dcfSensitivity.tgValues.forEach((tg: number, j: number) => {
       row[`TG ${(tg * 100).toFixed(1)}%`] = dcfSensitivity.matrix[i][j];
     });

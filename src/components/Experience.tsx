@@ -1,61 +1,45 @@
-import { Briefcase, MapPin } from 'lucide-react';
-import { experiences } from '../data';
+import { ArrowUpRight, Briefcase, MapPin } from 'lucide-react';
+import { experiences } from '../data/portfolioData';
 
 export default function Experience() {
   return (
-    <section id="experience" className="section-padding bg-white">
-      <div className="max-w-5xl mx-auto">
-        <div className="flex items-center gap-3 mb-12">
-          <div className="w-12 h-12 rounded-xl bg-blue-50 flex items-center justify-center border border-blue-200">
-            <Briefcase size={22} className="text-blue-600" />
-          </div>
+    <section id="experience" className="section-shell border-y border-slate-800/80 bg-[#0E1420]">
+      <div className="mx-auto max-w-7xl">
+        <div className="mb-14 flex flex-col justify-between gap-5 md:flex-row md:items-end">
           <div>
-            <p className="section-label">Career Timeline</p>
-            <h2 className="text-3xl font-bold text-navy-900">Professional Experience</h2>
+            <p className="eyebrow">02 / Experience</p>
+            <h2 className="section-title mt-4">Professional experience.</h2>
           </div>
+          <p className="max-w-sm text-sm leading-6 text-slate-500">Reverse chronological record of verified finance, operations, and accounting experience.</p>
         </div>
 
-        <div className="relative">
-          {/* Vertical line */}
-          <div className="absolute left-6 top-2 bottom-2 w-px bg-gradient-to-b from-blue-500 via-navy-200 to-transparent" />
-
-          <div className="space-y-12">
-            {experiences.map((exp, idx) => (
-              <div
-                key={idx}
-                className="relative pl-16 animate-fade-in-up"
-                style={{ animationDelay: `${idx * 100}ms` }}
-              >
-                {/* Dot */}
-                <div className="absolute left-4 top-2 w-5 h-5 rounded-full bg-white border-2 border-blue-500 flex items-center justify-center shadow-sm">
-                  <div className="w-2 h-2 rounded-full bg-blue-500" />
-                </div>
-
-                <div className="glass-card p-6 md:p-8 glass-card-hover">
-                  <div className="flex flex-col md:flex-row md:items-center md:justify-between mb-4">
-                    <div>
-                      <h3 className="text-xl font-semibold text-navy-900">{exp.role}</h3>
-                      <p className="text-blue-600 font-medium mt-1">{exp.company}</p>
+        <div className="relative ml-3 border-l border-slate-700 pl-8 md:ml-6 md:pl-12">
+          <div className="space-y-10">
+            {experiences.map((experience, index) => (
+              <article key={experience.company} className="relative rounded-2xl border border-slate-800 bg-[#111827] p-6 transition-all hover:border-emerald-300/30 sm:p-8">
+                <span className="absolute -left-[2.15rem] top-8 flex h-4 w-4 items-center justify-center rounded-full border-4 border-[#0E1420] bg-emerald-300 md:-left-[3.1rem]" />
+                <div className="flex flex-col gap-5 lg:flex-row lg:justify-between">
+                  <div>
+                    <div className="mb-3 flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-emerald-300">
+                      <Briefcase size={14} /> 0{index + 1}
                     </div>
-                    <div className="text-left md:text-right mt-2 md:mt-0">
-                      <p className="text-sm text-navy-500 font-medium">{exp.period}</p>
-                      <p className="text-sm text-navy-400 flex items-center gap-1 mt-1">
-                        <MapPin size={12} />
-                        {exp.location}
-                      </p>
-                    </div>
+                    <h3 className="text-xl font-semibold text-white sm:text-2xl">{experience.role}</h3>
+                    <p className="mt-2 text-base font-medium text-slate-300">{experience.company}</p>
                   </div>
-
-                  <ul className="space-y-2.5 mt-4">
-                    {exp.bullets.map((b, i) => (
-                      <li key={i} className="flex gap-3 text-sm text-navy-600 leading-relaxed">
-                        <span className="text-blue-500 mt-1.5 shrink-0">▸</span>
-                        <span>{b}</span>
-                      </li>
-                    ))}
-                  </ul>
+                  <div className="shrink-0 lg:text-right">
+                    <p className="metric-number text-sm font-medium text-slate-200">{experience.period}</p>
+                    <p className="mt-2 flex items-center gap-2 text-sm text-slate-500 lg:justify-end"><MapPin size={14} />{experience.location}</p>
+                  </div>
                 </div>
-              </div>
+                <ul className="mt-7 space-y-3 border-t border-slate-800 pt-6">
+                  {experience.bullets.map((bullet) => (
+                    <li key={bullet} className="flex gap-3 text-sm leading-7 text-slate-400 sm:text-base">
+                      <ArrowUpRight size={16} className="mt-1.5 shrink-0 text-emerald-300" />
+                      <span>{bullet}</span>
+                    </li>
+                  ))}
+                </ul>
+              </article>
             ))}
           </div>
         </div>

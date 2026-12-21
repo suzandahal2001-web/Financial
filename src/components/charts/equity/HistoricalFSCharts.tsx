@@ -1,5 +1,5 @@
 import {
-  LineChart, Line, BarChart, Bar, ComposedChart, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Legend,
+  LineChart, Line, BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Legend,
 } from 'recharts';
 import {
   historicalFSYears, historicalIncomeStatement, historicalBalanceSheet, historicalCashFlow,

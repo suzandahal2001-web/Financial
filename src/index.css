@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -7,51 +7,60 @@
 @layer base {
   html {
     scroll-behavior: smooth;
+    background: #0b0f19;
   }
+
   body {
-    font-family: 'Inter', system-ui, sans-serif;
-    background-color: #ffffff;
-    color: #0f1a3d;
+    margin: 0;
+    background: #0b0f19;
+    color: #f8fafc;
+    font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  ::selection {
+    background: rgba(110, 231, 183, 0.25);
+    color: #ecfdf5;
   }
 }
 
 @layer components {
-  .section-padding {
-    @apply px-6 py-20 md:px-12 lg:px-24;
+  .section-shell {
+    @apply px-5 py-20 sm:px-8 sm:py-24 lg:px-12 lg:py-32;
   }
-  .glass-card {
-    @apply bg-white border border-navy-100 rounded-2xl shadow-sm;
+
+  .eyebrow {
+    @apply text-xs font-semibold uppercase tracking-[0.22em] text-emerald-300;
   }
-  .glass-card-hover {
-    @apply hover:shadow-xl hover:border-blue-300 transition-all duration-300;
+
+  .section-title {
+    @apply max-w-2xl text-4xl font-semibold leading-tight tracking-[-0.04em] text-white sm:text-5xl;
   }
-  .blue-text {
-    @apply text-blue-600;
+
+  .metric-number {
+    font-family: 'DM Mono', monospace;
+    font-variant-numeric: tabular-nums;
   }
-  .blue-gradient {
-    background: linear-gradient(135deg, #2563eb 0%, #3b82f6 50%, #2563eb 100%);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-  }
-  .nav-link {
-    @apply text-navy-700 hover:text-blue-600 transition-colors duration-300 text-sm font-medium;
-  }
-  .section-label {
-    @apply text-blue-600 text-xs font-semibold tracking-[0.25em] uppercase;
+
+  .contact-link {
+    @apply flex items-center gap-3 rounded-lg border border-transparent px-3 py-3 text-sm text-slate-400 transition-colors hover:border-slate-700 hover:bg-[#111827] hover:text-emerald-300;
   }
 }
 
 ::-webkit-scrollbar {
-  width: 8px;
+  width: 9px;
 }
+
 ::-webkit-scrollbar-track {
-  background: #eff6ff;
+  background: #0b0f19;
 }
+
 ::-webkit-scrollbar-thumb {
-  background: #93c5fd;
-  border-radius: 4px;
+  background: #334155;
+  border: 2px solid #0b0f19;
+  border-radius: 999px;
 }
+
 ::-webkit-scrollbar-thumb:hover {
-  background: #2563eb;
+  background: #64748b;
 }

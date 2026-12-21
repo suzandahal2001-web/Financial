@@ -1,64 +1,50 @@
-import { ArrowDown, TrendingUp, Download } from 'lucide-react';
-import { profile } from '../data';
+import { ArrowDownRight, Download, MoveRight } from 'lucide-react';
+import { heroMetrics, profile } from '../data/portfolioData';
 
 export default function Hero() {
   return (
-    <section
-      id="hero"
-      className="relative min-h-screen flex items-center justify-center overflow-hidden"
-    >
-      {/* Background */}
-      <div className="absolute inset-0 bg-gradient-to-br from-blue-50 via-white to-navy-50" />
-      {/* Grid pattern */}
-      <div
-        className="absolute inset-0 opacity-[0.03]"
-        style={{
-          backgroundImage:
-            'linear-gradient(rgba(37,99,235,1) 1px, transparent 1px), linear-gradient(90deg, rgba(37,99,235,1) 1px, transparent 1px)',
-          backgroundSize: '60px 60px',
-        }}
-      />
-      {/* Glow */}
-      <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-[600px] h-[600px] bg-blue-400/10 rounded-full blur-[120px]" />
+    <section id="hero" className="relative isolate overflow-hidden border-b border-slate-800/80 bg-[#0B0F19] pt-32">
+      <div className="absolute inset-0 -z-10 opacity-40 [background-image:linear-gradient(rgba(148,163,184,0.07)_1px,transparent_1px),linear-gradient(90deg,rgba(148,163,184,0.07)_1px,transparent_1px)] [background-size:64px_64px]" />
+      <div className="absolute -left-32 top-24 -z-10 h-96 w-96 rounded-full bg-emerald-400/10 blur-[120px]" />
+      <div className="absolute right-0 top-0 -z-10 h-[30rem] w-[30rem] rounded-full bg-cyan-400/10 blur-[140px]" />
 
-      <div className="relative z-10 max-w-5xl mx-auto px-6 text-center animate-fade-in-up">
-        <div className="inline-flex items-center gap-2 mb-6">
-          <TrendingUp size={16} className="text-blue-600" />
-          <span className="text-blue-600 text-sm font-medium tracking-[0.25em] uppercase border border-blue-300 bg-blue-50 px-4 py-2 rounded-full">
-            Financial Analyst
-          </span>
+      <div className="mx-auto grid max-w-7xl gap-16 px-5 pb-20 sm:px-8 lg:grid-cols-[1.15fr_0.85fr] lg:items-end lg:gap-20 lg:pb-28">
+        <div className="max-w-4xl animate-fade-in-up">
+          <div className="mb-7 inline-flex items-center gap-2 rounded-full border border-emerald-300/25 bg-emerald-300/10 px-3 py-1.5 text-xs font-semibold uppercase tracking-[0.2em] text-emerald-300">
+            <span className="h-1.5 w-1.5 rounded-full bg-emerald-300 shadow-[0_0_12px_rgba(110,231,183,0.9)]" />
+            Finance Portfolio
+          </div>
+          <p className="mb-5 text-sm font-medium uppercase tracking-[0.22em] text-slate-400">{profile.positioning}</p>
+          <h1 className="max-w-4xl text-5xl font-semibold leading-[1.02] tracking-[-0.04em] text-white sm:text-7xl lg:text-[5.7rem]">
+            Financial thinking,
+            <span className="block text-emerald-300">made accountable.</span>
+          </h1>
+          <p className="mt-7 max-w-2xl text-base leading-8 text-slate-400 sm:text-lg">
+            Financial modeling, valuation, and equity research work presented as a recruiter-ready, view-only case study portfolio.
+          </p>
+          <div className="mt-9 flex flex-wrap gap-3">
+            <a href="#projects" className="inline-flex items-center gap-2 rounded-lg bg-emerald-300 px-5 py-3.5 text-sm font-semibold text-[#0B0F19] transition-all hover:bg-emerald-200 hover:shadow-lg hover:shadow-emerald-300/10">
+              Explore Projects <MoveRight size={17} />
+            </a>
+            <a href={profile.cvPath} download className="inline-flex items-center gap-2 rounded-lg border border-slate-700 px-5 py-3.5 text-sm font-semibold text-slate-200 transition-colors hover:border-slate-500 hover:bg-slate-900">
+              <Download size={17} /> Download CV
+            </a>
+          </div>
         </div>
 
-        <h1 className="text-5xl md:text-7xl font-bold text-navy-900 mb-4 tracking-tight">
-          {profile.name}
-        </h1>
-
-        <p className="text-xl md:text-2xl text-navy-500 font-light mb-8 max-w-3xl mx-auto leading-relaxed">
-          {profile.tagline}
-        </p>
-
-        <div className="flex flex-wrap items-center justify-center gap-4">
-          <a
-            href="#projects"
-            className="bg-blue-600 text-white px-8 py-3.5 rounded-lg font-semibold hover:bg-blue-700 transition-all duration-300 hover:shadow-lg hover:shadow-blue-600/20"
-          >
-            View Projects
-          </a>
-          <a
-            href="#contact"
-            className="border border-navy-300 text-navy-800 px-8 py-3.5 rounded-lg font-semibold hover:border-blue-500 hover:text-blue-600 transition-all duration-300 flex items-center gap-2"
-          >
-            <Download size={16} /> Contact Me
-          </a>
+        <div className="grid grid-cols-2 gap-3 sm:gap-4">
+          {heroMetrics.map((metric, index) => (
+            <div key={metric.label} className={`rounded-xl border p-5 ${index === 0 ? 'border-emerald-300/30 bg-emerald-300/10' : 'border-slate-800 bg-[#111827]/80'}`}>
+              <p className="metric-number text-2xl font-semibold text-white sm:text-3xl">{metric.value}</p>
+              <p className="mt-2 text-xs leading-5 text-slate-400">{metric.label}</p>
+            </div>
+          ))}
+          <div className="col-span-2 flex items-center gap-3 border-t border-slate-800 pt-5 text-sm text-slate-400">
+            <ArrowDownRight size={18} className="text-emerald-300" />
+            <span>{profile.location}</span>
+          </div>
         </div>
       </div>
-
-      <a
-        href="#about"
-        className="absolute bottom-8 left-1/2 -translate-x-1/2 text-navy-400 hover:text-blue-600 transition-colors animate-bounce"
-      >
-        <ArrowDown size={24} />
-      </a>
     </section>
   );
 }
