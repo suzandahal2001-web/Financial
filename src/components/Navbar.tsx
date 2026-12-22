@@ -3,7 +3,7 @@ import { Download, Menu, X } from 'lucide-react';
 import { profile } from '../data/portfolioData';
 
 const links = [
-  { label: 'About', href: '#about' },
+  { label: 'Overview', href: '#about' },
   { label: 'Experience', href: '#experience' },
   { label: 'Projects', href: '#projects' },
   { label: 'Skills', href: '#skills' },

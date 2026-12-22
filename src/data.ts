@@ -4,7 +4,6 @@ export const profile = {
   tagline:
     'Financial Analyst | Financial Modeling | Business Intelligence | Data Analytics',
   location: 'Guwahati, Assam – 781029',
-  phone: '+91 7576031799',
   email: 'Siddharthdahal62@gmail.com',
   linkedin: 'linkedin.com/in/siddharth-dahal-sd11',
   linkedinUrl: 'https://linkedin.com/in/siddharth-dahal-sd11',
