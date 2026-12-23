@@ -26,7 +26,7 @@ export default function Hero() {
             <a href="#projects" className="inline-flex items-center gap-2 rounded-lg bg-emerald-300 px-5 py-3.5 text-sm font-semibold text-[#0B0F19] transition-all hover:bg-emerald-200 hover:shadow-lg hover:shadow-emerald-300/10">
               Explore Projects <MoveRight size={17} />
             </a>
-            <a href={profile.cvPath} download className="inline-flex items-center gap-2 rounded-lg border border-slate-700 px-5 py-3.5 text-sm font-semibold text-slate-200 transition-colors hover:border-slate-500 hover:bg-slate-900">
+            <a href={profile.cvPath} download={profile.cvFileName} className="inline-flex items-center gap-2 rounded-lg border border-slate-700 px-5 py-3.5 text-sm font-semibold text-slate-200 transition-colors hover:border-slate-500 hover:bg-slate-900">
               <Download size={17} /> Download CV
             </a>
           </div>

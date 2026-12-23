@@ -54,7 +54,14 @@ function ProjectCard({ project, onOpen }: { project: PortfolioProject; onOpen: (
 function CaseStudyModal({ project, onClose }: { project: PortfolioProject; onClose: () => void }) {
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') onClose();
+      if (event.key === 'Escape') {
+        onClose();
+        return;
+      }
+      const isModifier = event.ctrlKey || event.metaKey;
+      if (isModifier && ['c', 's', 'p', 'u'].includes(event.key.toLowerCase())) {
+        event.preventDefault();
+      }
     };
     document.addEventListener('keydown', onKeyDown);
     document.body.style.overflow = 'hidden';
@@ -67,22 +74,23 @@ function CaseStudyModal({ project, onClose }: { project: PortfolioProject; onClo
   return (
     <div className="fixed inset-0 z-[60] flex items-end justify-center bg-black/75 p-0 backdrop-blur-sm sm:items-center sm:p-6" role="presentation" onMouseDown={onClose}>
       <div
-        className="max-h-[94vh] w-full max-w-6xl overflow-y-auto rounded-t-2xl border border-slate-700 bg-[#111827] shadow-2xl shadow-black/50 sm:rounded-2xl"
+        className="relative max-h-[94vh] w-full max-w-6xl overflow-y-auto rounded-t-2xl border border-slate-700 bg-[#111827] shadow-2xl shadow-black/50 sm:rounded-2xl"
         role="dialog"
         aria-modal="true"
         aria-labelledby="case-study-title"
         onMouseDown={(event) => event.stopPropagation()}
+        onContextMenu={(event) => event.preventDefault()}
       >
         <div className="sticky top-0 z-10 flex items-center justify-between border-b border-slate-800 bg-[#111827]/95 px-5 py-4 backdrop-blur-xl sm:px-8">
           <span className="inline-flex items-center gap-2 rounded-full border border-emerald-300/25 bg-emerald-300/10 px-3 py-1.5 text-xs font-semibold uppercase tracking-[0.16em] text-emerald-300">
-            <FileLock2 size={13} /> View-Only Case Study
+            <FileLock2 size={13} /> View-Only Case Study • Downloads Disabled
           </span>
           <button type="button" onClick={onClose} className="rounded-lg border border-slate-700 p-2 text-slate-400 transition-colors hover:border-slate-500 hover:text-white" aria-label="Close case study">
             <X size={19} />
           </button>
         </div>
 
-        <div className="p-5 sm:p-8 lg:p-10">
+        <div className="select-none p-5 sm:p-8 lg:p-10">
           <div className="flex flex-col justify-between gap-6 border-b border-slate-800 pb-8 md:flex-row">
             <div>
               <p className="metric-number text-xs font-medium text-slate-500">PROJECT {project.number}</p>
@@ -140,6 +148,23 @@ function CaseStudyModal({ project, onClose }: { project: PortfolioProject; onClo
           <div className="mt-9 flex items-start gap-3 rounded-xl border border-emerald-300/15 bg-emerald-300/[0.05] p-4 text-sm leading-6 text-slate-400">
             <FileLock2 size={17} className="mt-0.5 shrink-0 text-emerald-300" />
             <span>This case study is presented for viewing only. Project files are not available for download or export.</span>
+          </div>
+        </div>
+
+        <div className="pointer-events-none absolute inset-0 z-20 select-none" aria-hidden="true">
+          <div
+            className="absolute inset-0 opacity-[0.05]"
+            style={{
+              backgroundImage: "repeating-linear-gradient(-45deg, transparent 0px, transparent 220px, rgba(226, 232, 240, 0.9) 220px, rgba(226, 232, 240, 0.9) 221px)",
+            }}
+          />
+          <div
+            className="absolute inset-0 flex flex-wrap content-center justify-center gap-x-24 gap-y-32 overflow-hidden text-center"
+            style={{ transform: 'rotate(-24deg) scale(1.25)' }}
+          >
+            {Array.from({ length: 18 }).map((_, index) => (
+              <span key={index} className="whitespace-nowrap text-sm font-bold uppercase tracking-[0.3em] text-slate-200/60 sm:text-base">View Only • Siddharth Dahal</span>
+            ))}
           </div>
         </div>
       </div>

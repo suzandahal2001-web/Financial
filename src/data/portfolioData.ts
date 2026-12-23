@@ -39,6 +39,7 @@ export const profile = {
   linkedin: 'linkedin.com/in/siddharth-dahal-sd11',
   linkedinUrl: 'https://linkedin.com/in/siddharth-dahal-sd11',
   cvPath: '/Siddharth_Dahal_CV_.pdf',
+  cvFileName: 'Siddharth_Dahal_CV.pdf',
 };
 
 export const heroMetrics = [

@@ -47,7 +47,7 @@ export default function Navbar() {
           ))}
           <a
             href={profile.cvPath}
-            download
+            download={profile.cvFileName}
             className="inline-flex items-center gap-2 rounded-lg border border-emerald-300/40 bg-emerald-300 px-4 py-2.5 text-sm font-semibold text-[#0B0F19] transition-all hover:bg-emerald-200"
           >
             <Download size={16} />
@@ -76,7 +76,7 @@ export default function Navbar() {
             ))}
             <a
               href={profile.cvPath}
-              download
+              download={profile.cvFileName}
               onClick={closeMenu}
               className="mt-3 inline-flex items-center justify-center gap-2 rounded-lg bg-emerald-300 px-4 py-3 text-sm font-semibold text-[#0B0F19]"
             >
