@@ -5,6 +5,7 @@ import {
   Check,
   ChevronRight,
   Eye,
+  FileSpreadsheet,
   FileLock2,
   Layers3,
   X,
@@ -137,6 +138,26 @@ function CaseStudyModal({ project, onClose }: { project: PortfolioProject; onClo
                   {project.tools.map((tool) => <span key={tool} className="rounded-md border border-slate-700 px-3 py-2 text-xs text-slate-300">{tool}</span>)}
                 </div>
               </div>
+              {project.rawFiles && project.rawFiles.length > 0 && (
+                <div className="rounded-xl border border-slate-800 bg-[#0B0F19] p-5">
+                  <p className="eyebrow">Raw project files</p>
+                  <div className="mt-4 space-y-2">
+                    {project.rawFiles.map((file) => (
+                      <a
+                        key={file.href}
+                        href={file.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="group flex items-start gap-3 rounded-lg border border-slate-800 bg-[#111827] px-4 py-3 text-sm text-slate-300 transition-colors hover:border-emerald-300/35 hover:text-emerald-200"
+                      >
+                        <FileSpreadsheet size={17} className="mt-0.5 shrink-0 text-emerald-300" />
+                        <span className="min-w-0 break-words">{file.label}</span>
+                        <ArrowUpRight size={15} className="ml-auto mt-0.5 shrink-0 text-slate-500 transition-colors group-hover:text-emerald-300" />
+                      </a>
+                    ))}
+                  </div>
+                </div>
+              )}
             </aside>
           </div>
 

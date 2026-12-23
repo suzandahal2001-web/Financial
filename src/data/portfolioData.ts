@@ -18,6 +18,11 @@ export type ProjectChart = {
   tableRows: Array<Array<string | number>>;
 };
 
+export type RawProjectFile = {
+  label: string;
+  href: string;
+};
+
 export type PortfolioProject = {
   id: string;
   number: string;
@@ -28,6 +33,7 @@ export type PortfolioProject = {
   details: string[];
   metrics: string[];
   chart: ProjectChart;
+  rawFiles?: RawProjectFile[];
 };
 
 export const profile = {
@@ -144,6 +150,10 @@ export const projects: PortfolioProject[] = [
       'Performed Comparable Company Analysis against Indian IT peers (TCS, HCL Technologies, Wipro, LTIMindtree, Tech Mahindra, Persistent Systems, Oracle Financial Services) using EV/Revenue, EV/EBITDA, and P/E multiples.',
     ],
     metrics: ['Sales CAGR ~11.4%', 'EBITDA Margin ~25.5%', 'ROIC ~61.9%', 'WACC: 7.95%', 'Expected Growth: 8.1%', 'Terminal Growth: 6.8%', 'Tax Rate: 29%'],
+    rawFiles: [
+      { label: 'Infosys.xlsx — Integrated 3-Statement Model', href: '/project_files/Infosys.xlsx' },
+      { label: 'Infosys_Company_Profile.xlsx — Company Profile', href: '/project_files/Infosys_Company_Profile.xlsx' },
+    ],
     chart: {
       kind: 'metricBar',
       title: 'Operating profile',
@@ -218,6 +228,9 @@ export const projects: PortfolioProject[] = [
       'Built 1-year weekly return regression beta schedules against Nifty returns with Beta Drifting and Adjusted Beta calculations.',
     ],
     metrics: ['Pre-Tax Cost of Debt: 6.28%', 'Tax Rate: 30.00%', 'Post Tax Cost of Debt: 4.39%', 'Cost of Equity: 9.31%', 'WACC: 9.24%'],
+    rawFiles: [
+      { label: 'DCF_modeling_-WACC.xlsx — WACC Model', href: '/project_files/DCF_modeling_-WACC.xlsx' },
+    ],
     chart: {
       kind: 'metricBar',
       title: 'WACC build',
@@ -264,6 +277,9 @@ export const projects: PortfolioProject[] = [
       'Real Estate Mini LBO: 12.0M purchase price (2.4M down payment / 9.6M debt; 1.8M annual principal repayment) tracking 5-year equity build and deleveraging.',
     ],
     metrics: ['Target EBITDA: 7.5M', 'Purchase Price: 45.0M', 'Equity 12.5M / Debt 32.5M', '3.5% EBITDA growth', '6.5x exit multiple', 'Real Estate purchase price: 12.0M'],
+    rawFiles: [
+      { label: 'LBO_Medelling_Test_Part.xlsx — LBO Mini Models', href: '/project_files/LBO_Medelling_Test_Part.xlsx' },
+    ],
     chart: {
       kind: 'horizontalBar',
       title: 'Capital structure comparison',
@@ -331,6 +347,9 @@ export const projects: PortfolioProject[] = [
       'Multi-country commercial financial analytics (USA, Canada, Mexico, Brazil; 2019–2020) covering Trend Analysis, Comparative Gross Margin Analysis, Value-Based Pricing Scenarios (3 scenarios), Correlation Analysis, and Time-Series Lag Regression.',
     ],
     metrics: ['Revenue vs. Advertising Spend r = 0.5373', 'Revenue vs. Staff Costs r = 0.7020', 'R² = 0.3154', '35 observations'],
+    rawFiles: [
+      { label: 'forecasting_Regression.xlsx — Regression Analysis', href: '/project_files/forecasting_Regression.xlsx' },
+    ],
     chart: {
       kind: 'metricBar',
       title: '2020 gross margin comparison',
