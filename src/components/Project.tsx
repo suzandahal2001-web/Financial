@@ -150,23 +150,6 @@ function CaseStudyModal({ project, onClose }: { project: PortfolioProject; onClo
             <span>This case study is presented for viewing only. Project files are not available for download or export.</span>
           </div>
         </div>
-
-        <div className="pointer-events-none absolute inset-0 z-20 select-none" aria-hidden="true">
-          <div
-            className="absolute inset-0 opacity-[0.05]"
-            style={{
-              backgroundImage: "repeating-linear-gradient(-45deg, transparent 0px, transparent 220px, rgba(226, 232, 240, 0.9) 220px, rgba(226, 232, 240, 0.9) 221px)",
-            }}
-          />
-          <div
-            className="absolute inset-0 flex flex-wrap content-center justify-center gap-x-24 gap-y-32 overflow-hidden text-center"
-            style={{ transform: 'rotate(-24deg) scale(1.25)' }}
-          >
-            {Array.from({ length: 18 }).map((_, index) => (
-              <span key={index} className="whitespace-nowrap text-sm font-bold uppercase tracking-[0.3em] text-slate-200/60 sm:text-base">View Only • Siddharth Dahal</span>
-            ))}
-          </div>
-        </div>
       </div>
     </div>
   );
